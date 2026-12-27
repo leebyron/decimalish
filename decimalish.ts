@@ -420,10 +420,9 @@ function divide(
 
   // Compute digits of the quotient by repeatedly subtracting the divisor from
   // each place of the dividend while:
-  let place = 0
   let digit = 0
   for (
-    ;
+    let place = 0;
     // The total number of digits are not yet at the desired precision,
     place < roundingPrecision &&
     // and not all places of dividend have been divided or there is a remainder.
@@ -496,23 +495,31 @@ function divide(
     // to the midpoint of the divisor, treating exactly the midpoint specially.
     let shouldRoundUp = roundingMode === UP
     if (roundingMode === HALF_UP || roundingMode === HALF_DOWN) {
-      const midpointCmp = cmp(
+      // The remainder includes any undivided digits. Align the divisor with
+      // the last requested quotient digit, even if it precedes the first one.
+      const [, twiceDigits, twiceScale, twicePrecision] = deconstruct(
         mul(2, remainderDigits as decimal),
-        digitsB as decimal,
+      )
+      const midpointCmp = cmpAbs(
+        twiceDigits,
+        twiceScale,
+        twicePrecision,
+        digitsB,
+        remainderLength - roundingPrecision,
+        precisionB,
       )
       shouldRoundUp =
         roundingMode === HALF_UP ? midpointCmp >= 0 : midpointCmp > 0
     }
 
     if (shouldRoundUp) {
-      // In order to "round up" the absolute value of the quotient, add 1 to the
-      // least significant digit. Then subtract one additional dividend from the
-      // remainder at the same scale.
-      quotient = add(quotient, construct(sign, "1", scale - place + 1))
+      // Use the requested rounding unit even when no digits were divided.
+      const unitScale = scale - roundingPrecision + 1
+      quotient = add(quotient, construct(sign, "1", unitScale))
       if (withRemainder) {
         remainder = sub(
           remainder,
-          construct(signA, digitsB, scaleA - place + 1),
+          construct(signA, digitsB, scaleB + unitScale),
         )
       }
     }

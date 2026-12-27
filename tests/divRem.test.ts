@@ -84,5 +84,9 @@ describe("divRem", () => {
   it("matches floor division semantics", () => {
     expect(divRem(7, -3, { mode: "floor" })).toStrictEqual(["-3", "-2"])
     expect(divRem(-7, 3, { mode: "floor" })).toStrictEqual(["-3", "2"])
+    expect(divRem("0.001", -1, { mode: "floor" })).toStrictEqual([
+      "-1",
+      "-0.999",
+    ])
   })
 })

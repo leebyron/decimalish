@@ -10,6 +10,7 @@ describe("mod", () => {
     expect(mod(-10, 3)).toBe("2")
     expect(mod(10, -3)).toBe("-2")
     expect(mod(-10, -3)).toBe("-1")
+    expect(mod("0.001", -1)).toBe("-0.999")
   })
 
   it("returns the dividend when the divisor has greater magnitude", () => {

@@ -17,6 +17,7 @@ describe("divInt", () => {
     expect(divInt(-7, 3, { mode: "up" })).toBe("-3")
     expect(divInt(-7, 3, { mode: "ceil" })).toBe("-2")
     expect(divInt(-7, 3, { mode: "floor" })).toBe("-3")
+    expect(divInt("0.001", -1, { mode: "floor" })).toBe("-1")
   })
 
   it("supports euclidean division", () => {
