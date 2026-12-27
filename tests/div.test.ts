@@ -57,6 +57,25 @@ describe("div", () => {
     expect(div(15, 2, { places: 0 })).toBe("8")
   })
 
+  it("rounds when the first quotient digit is beyond the requested places", () => {
+    expect(div("0.06", 100, { places: 2 })).toBe("0")
+    expect(div("0.5", 100, { places: 2 })).toBe("0")
+    expect(div("0.5001", 100, { places: 2 })).toBe("0.01")
+  })
+
+  it("accounts for undivided digits when comparing to the midpoint", () => {
+    expect(div("1.2", 1, { places: 0 })).toBe("1")
+    expect(div("2.42", 2, { places: 1 })).toBe("1.2")
+    expect(div("2.5", 2, { places: 1 })).toBe("1.2")
+    expect(div("2.5001", 2, { places: 1 })).toBe("1.3")
+  })
+
+  it("rounds long dividends at the default precision", () => {
+    expect(div("10000000000000000000000000000000013", 1)).toBe(
+      "10000000000000000000000000000000010",
+    )
+  })
+
   it("supports alternate rounding modes", () => {
     expect(div(5, 2, { places: 0, mode: "half up" })).toBe("3")
     expect(div(5, 2, { places: 0, mode: "half down" })).toBe("2")
